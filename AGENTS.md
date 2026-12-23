@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Schedule data lives in Lovable Cloud tables and is read publicly; writes are allowed only through RLS policies that call `has_role(..., 'guru')`. Why: viewers need no account, and edit rights must be enforced server-side.
+- Roles live in `user_roles`; the first account ever created is given the `guru` role by a signup trigger. Why: one class has one teacher and there is no admin screen.
+- Schedule rules (time validation, sorting, grouping) live in `src/lib/schedule.ts` with tests in `src/test/`. Why: keeps rules testable apart from the page.
